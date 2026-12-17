@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2ede4">
+<title>Dr. Karan Dental Clinic | Share Your Experience</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--cream:#f2ede4;--beige:#e6dccb;--brown:#6b4f3f;--dark:#3e3028;--muted:#786b60;--line:#d9cdbd;--gold:#c8922e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,Helvetica,"Noto Sans Gurmukhi",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 10px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1.2}
+.brand small{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
+#language{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font:inherit;font-size:14px;color:var(--dark)}
+.card{background:#fff;border:1px solid #e9e0d4;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 8px 28px #3e30280d}
+.q{font-weight:800;font-size:16px;margin:0 0 12px;display:flex;gap:9px;align-items:center}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brown);color:#fff;font-size:13px;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 10px;font:inherit;font-size:14px;font-weight:700;color:var(--dark);cursor:pointer;text-align:center;line-height:1.3}
+.opt[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+.stars{display:flex;justify-content:center;gap:6px}
+.star{border:0;background:none;font-size:42px;line-height:1;color:#d8ccbb;cursor:pointer;padding:2px 4px}
+.star.on{color:var(--gold)}
+.starlabel{text-align:center;color:var(--muted);font-size:14px;margin-top:6px;min-height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--dark);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--beige);border-color:var(--brown)}
+.chip[aria-pressed="true"]::before{content:"✓ ";color:var(--brown)}
+.hint{color:var(--muted);font-size:13px;margin:-6px 0 10px 33px}
+.chiphead{font-size:13px;font-weight:800;color:var(--brown);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 8px}
+.chiphead:first-child{margin-top:0}
+.linkbtn{background:none;border:0;color:var(--brown);font:inherit;font-weight:700;font-size:14px;padding:12px 0 0;cursor:pointer}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font:inherit;font-size:15px;line-height:1.55;color:var(--dark);resize:vertical}
+#own{min-height:70px;margin-top:10px}
+#review{min-height:120px;background:#fffdf9}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.ghost{background:none;border:0;color:var(--brown);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 0}
+.primary{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:var(--brown);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.secondary{border:0;border-radius:12px;padding:12px 16px;background:var(--beige);color:var(--dark);font:inherit;font-weight:700;cursor:pointer}
+.tip{background:#fff6e5;border:2px solid var(--gold);padding:13px 14px;border-radius:12px;font-size:15px;color:var(--dark);line-height:1.5;margin-top:14px}
+.tip .tiptitle{font-weight:800;font-size:15px;margin-bottom:6px}
+.tip ol{margin:0;padding-left:22px}
+.tip li{margin:5px 0;font-weight:800}
+.tip li span{font-weight:400;color:var(--muted);font-size:13px}
+.sorry{background:#fbf3ea;border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.5;margin-bottom:10px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none}.center{text-align:center}
+#status{min-height:18px;font-size:15px;color:var(--brown);font-weight:800;text-align:center;margin-top:10px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:12px;margin:12px auto}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Dr. Karan Dental Clinic<small data-t="thanks"></small></div>
+    <select id="language" aria-label="Language / ਭਾਸ਼ਾ">
+      <option value="en">English</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+    </select>
+  </div>
+
+  <section class="card">
+    <div class="q"><span class="num">1</span><span data-t="q1"></span></div>
+    <div class="hint" data-t="q1hint"></div>
+    <div class="grid" id="txGrid"></div>
+  </section>
+
+  <section class="card">
+    <div class="q"><span class="num">2</span><span data-t="q2"></span></div>
+    <div class="stars" id="stars"></div>
+    <div class="starlabel" id="starLabel"></div>
+  </section>
+
+  <section class="card hidden" id="chipCard">
+    <div class="q"><span class="num">3</span><span data-t="q3"></span></div>
+    <div id="sorry" class="sorry hidden" data-t="sorry"></div>
+    <div class="chips" id="chips"></div>
+    <button class="linkbtn" id="ownToggle" data-t="addOwn"></button>
+    <textarea id="own" class="hidden"></textarea>
+  </section>
+
+  <section class="card hidden" id="reviewCard">
+    <div class="q"><span class="num">4</span><span data-t="q4"></span></div>
+    <textarea id="review" aria-label="Your review"></textarea>
+    <div class="row">
+      <span class="muted" data-t="editable"></span>
+      <button class="ghost" id="shuffle" data-t="shuffle"></button>
+    </div>
+    <div class="tip" id="tip"></div>
+    <button class="primary" id="post" data-t="post"></button>
+    <div id="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card center hidden" id="adminQR">
+    <div class="q" style="justify-content:center">Admin only · Clinic QR code</div>
+    <p class="muted">Patients never see this panel. Download the QR and print it for your reception desk.</p>
+    <div id="qr"></div>
+    <div><button class="secondary" id="downloadQR">Download clinic QR code</button></div>
+  </section>
+  <footer>Dr. Karan Dental Clinic · Samana, Punjab</footer>
+</div>
+
+<script>
+const GOOGLE_REVIEW_URL = "https://g.page/r/CfukcTLf9jFxEBM/review";
+let lang = "en";
+const P = () => lang === "pa";
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Interface text [English, Punjabi] ---------- */
+const U = {
+  thanks:["Thank you for visiting us in Samana","ਸਮਾਣਾ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ਆਉਣ ਲਈ ਧੰਨਵਾਦ"],
+  q1:["Which treatment did you have?","ਤੁਸੀਂ ਕਿਹੜਾ ਇਲਾਜ ਕਰਵਾਇਆ?"],
+  q1hint:["Had more than one? Tap all of them.","ਇੱਕ ਤੋਂ ਵੱਧ ਇਲਾਜ ਕਰਵਾਏ? ਸਾਰੇ ਚੁਣੋ।"],
+  gOverall:["Overall","ਕੁੱਲ ਮਿਲਾ ਕੇ"],
+  q2:["How was your experience?","ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"],
+  q3:["What stood out? Tap any that are true","ਕੀ ਚੰਗਾ ਲੱਗਿਆ? ਜੋ ਸੱਚ ਹੈ ਉਹ ਚੁਣੋ"],
+  q4:["Your review is ready","ਤੁਹਾਡਾ ਰਿਵਿਊ ਤਿਆਰ ਹੈ"],
+  addOwn:["+ Add something in your own words","+ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਕੁਝ ਜੋੜੋ"],
+  ownPh:["Anything you'd like to add (optional)","ਜੋ ਵੀ ਦੱਸਣਾ ਚਾਹੋ (ਵਿਕਲਪਿਕ)"],
+  ownPhLow:["What could we have done better? Your honest words help us improve.","ਅਸੀਂ ਕੀ ਬਿਹਤਰ ਕਰ ਸਕਦੇ ਸੀ? ਤੁਹਾਡੀ ਸੱਚੀ ਗੱਲ ਸਾਡੀ ਮਦਦ ਕਰੇਗੀ।"],
+  sorry:["We're sorry your visit wasn't perfect. Please tell us honestly in your own words below. You can still post your review on Google.","ਸਾਨੂੰ ਅਫ਼ਸੋਸ ਹੈ ਕਿ ਤੁਹਾਡੀ ਵਿਜ਼ਿਟ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਧੀਆ ਨਹੀਂ ਰਹੀ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸੱਚ ਦੱਸੋ। ਤੁਸੀਂ ਫਿਰ ਵੀ Google ’ਤੇ ਰਿਵਿਊ ਪਾ ਸਕਦੇ ਹੋ।"],
+  editable:["You can edit any words","ਤੁਸੀਂ ਕੋਈ ਵੀ ਸ਼ਬਦ ਬਦਲ ਸਕਦੇ ਹੋ"],
+  shuffle:["↻ Different wording","↻ ਹੋਰ ਸ਼ਬਦ"],
+  post:["Copy & post on Google","ਕਾਪੀ ਕਰੋ ਅਤੇ Google ’ਤੇ ਪਾਓ"],
+  tipTitle:["When Google opens, do this:","Google ਖੁੱਲ੍ਹਣ ’ਤੇ ਇਹ ਕਰੋ:"],
+  tip1:["Tap {s} stars ⭐","{s} ਸਟਾਰ ਦਬਾਓ ⭐"],
+  tip2:["PASTE your review in the box","ਬਾਕਸ ਵਿੱਚ ਰਿਵਿਊ PASTE ਕਰੋ"],
+  tip2sub:["Press and hold inside the box → tap Paste","ਬਾਕਸ ਵਿੱਚ ਉਂਗਲ ਦਬਾ ਕੇ ਰੱਖੋ → Paste ਦਬਾਓ"],
+  tip3:["Tap POST","POST ਦਬਾਓ"],
+  tip3sub:["Your review is not shared until you tap Post","Post ਦਬਾਏ ਬਿਨਾਂ ਰਿਵਿਊ ਨਹੀਂ ਜਾਵੇਗਾ"],
+  copied:["✓ Copied! On Google: PASTE, then tap POST.","✓ ਕਾਪੀ ਹੋ ਗਿਆ! Google ’ਤੇ: PASTE ਕਰੋ, ਫਿਰ POST ਦਬਾਓ।"],
+  notCopied:["Google is opening. Please copy the text above and paste it there.","Google ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਉੱਪਰ ਵਾਲਾ ਰਿਵਿਊ ਕਾਪੀ ਕਰਕੇ ਉੱਥੇ ਪੇਸਟ ਕਰੋ।"],
+  empty:["Please write a few words first.","ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਕੁਝ ਸ਼ਬਦ ਲਿਖੋ।"],
+  starNames:[["","Poor","Not great","Okay","Good","Excellent"],["","ਮਾੜਾ","ਠੀਕ ਨਹੀਂ","ਠੀਕ-ਠਾਕ","ਵਧੀਆ","ਬਹੁਤ ਵਧੀਆ"]]
+};
+const t = k => U[k][P() ? 1 : 0];
+
+/* ---------- Chips: [English label, Punjabi label, [English sentences], [Punjabi sentences]] ---------- */
+const CHIPS = {
+  // Common to every treatment
+  doctor:["Polite, caring doctor","ਨਿਮਰ ਅਤੇ ਖਿਆਲ ਰੱਖਣ ਵਾਲੇ ਡਾਕਟਰ",
+    ["Dr. Karan is very polite and caring.","Dr. Karan is a very kind and polite doctor.","Dr. Karan was calm and caring throughout."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਿਮਰ ਅਤੇ ਖਿਆਲ ਰੱਖਣ ਵਾਲੇ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਰਮ ਸੁਭਾਅ ਵਾਲੇ ਡਾਕਟਰ ਹਨ।"]],
+  expert:["Very experienced","ਬਹੁਤ ਤਜਰਬੇਕਾਰ",
+    ["Dr. Karan clearly knows his work.","You can tell Dr. Karan is very experienced.","Dr. Karan is very skilled and knowledgeable."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਆਪਣੇ ਕੰਮ ਦੇ ਮਾਹਿਰ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਤਜਰਬੇਕਾਰ ਅਤੇ ਜਾਣਕਾਰ ਹਨ।"]],
+  explained:["Explained everything","ਹਰ ਗੱਲ ਸਮਝਾਈ",
+    ["Dr. Karan explained everything clearly before starting.","Everything was explained in simple words.","Dr. Karan took the time to explain everything."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਨੇ ਹਰ ਗੱਲ ਆਸਾਨ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝਾਈ।","ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝਾਇਆ ਗਿਆ।"]],
+  clean:["Clean clinic","ਸਾਫ਼-ਸੁਥਰਾ ਕਲੀਨਿਕ",
+    ["The clinic is very clean.","Very neat and clean clinic.","Everything in the clinic is clean and well kept."],
+    ["ਕਲੀਨਿਕ ਬਹੁਤ ਸਾਫ਼-ਸੁਥਰਾ ਹੈ।","ਕਲੀਨਿਕ ਵਿੱਚ ਸਫ਼ਾਈ ਦਾ ਪੂਰਾ ਧਿਆਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।"]],
+  staff:["Friendly staff","ਮਿਲਣਸਾਰ ਸਟਾਫ਼",
+    ["The staff are friendly and welcoming.","Friendly, helpful staff.","The staff made me feel welcome."],
+    ["ਸਟਾਫ਼ ਬਹੁਤ ਮਿਲਣਸਾਰ ਹੈ।","ਸਟਾਫ਼ ਦਾ ਵਰਤਾਅ ਬਹੁਤ ਵਧੀਆ ਹੈ।"]],
+  recommend:["Would recommend","ਸਿਫ਼ਾਰਸ਼ ਕਰਾਂਗੇ",
+    ["Would definitely recommend.","I'd recommend Dr. Karan to family and friends.","Highly recommend this clinic."],
+    ["ਇਹ ਕਲੀਨਿਕ ਜ਼ਰੂਰ ਸਿਫ਼ਾਰਸ਼ ਕਰਨ ਯੋਗ ਹੈ।","ਪਰਿਵਾਰ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ ਵੀ ਇੱਥੇ ਆਉਣ ਦੀ ਸਲਾਹ ਦੇਵਾਂਗੇ।"]],
+
+  // Shared by several treatments
+  gentle:["Gentle","ਨਰਮੀ ਨਾਲ ਇਲਾਜ",
+    ["Dr. Karan has a very gentle hand.","Everything was done very gently.","Very gentle and careful throughout."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਦਾ ਹੱਥ ਬਹੁਤ ਹਲਕਾ ਹੈ।","ਇਲਾਜ ਬਹੁਤ ਨਰਮੀ ਅਤੇ ਧਿਆਨ ਨਾਲ ਕੀਤਾ ਗਿਆ।"]],
+  careful:["Careful work","ਧਿਆਨ ਨਾਲ ਕੀਤਾ ਕੰਮ",
+    ["Everything was done very carefully.","You can tell the work was done with real care.","Very careful, detailed work."],
+    ["ਸਾਰਾ ਕੰਮ ਬਹੁਤ ਧਿਆਨ ਨਾਲ ਕੀਤਾ ਗਿਆ।","ਕੰਮ ਬਹੁਤ ਬਾਰੀਕੀ ਨਾਲ ਹੋਇਆ।"]],
+  aftercare:["Clear aftercare","ਬਾਅਦ ਦੀਆਂ ਹਦਾਇਤਾਂ ਸਾਫ਼",
+    ["The aftercare instructions were clear and simple.","I was told exactly what to do afterwards.","Got clear instructions for afterwards."],
+    ["ਬਾਅਦ ਵਿੱਚ ਕੀ ਕਰਨਾ ਹੈ, ਇਹ ਸਾਫ਼-ਸਾਫ਼ ਦੱਸਿਆ ਗਿਆ।","ਬਾਅਦ ਦੀ ਦੇਖਭਾਲ ਦੀਆਂ ਹਦਾਇਤਾਂ ਬਹੁਤ ਸਪਸ਼ਟ ਸਨ।"]],
+  bite:["Bite feels right","ਬਾਈਟ ਬਿਲਕੁਲ ਠੀਕ",
+    ["My bite feels completely normal.","Chewing feels completely natural.","No problem at all while chewing."],
+    ["ਚਬਾਉਣ ਵਿੱਚ ਕੋਈ ਫ਼ਰਕ ਮਹਿਸੂਸ ਨਹੀਂ ਹੁੰਦਾ।","ਬਾਈਟ ਬਿਲਕੁਲ ਠੀਕ ਹੈ, ਚਬਾਉਣ ਵਿੱਚ ਕੋਈ ਦਿੱਕਤ ਨਹੀਂ।"]],
+  natural:["Looks natural","ਕੁਦਰਤੀ ਦਿੱਖ",
+    ["Looks completely natural.","Nobody can tell the difference from natural teeth.","The result looks really natural."],
+    ["ਨਤੀਜਾ ਬਿਲਕੁਲ ਕੁਦਰਤੀ ਲੱਗਦਾ ਹੈ।","ਦੇਖ ਕੇ ਕੋਈ ਨਹੀਂ ਕਹਿ ਸਕਦਾ ਕਿ ਇਹ ਅਸਲੀ ਦੰਦ ਨਹੀਂ।"]],
+  fit:["Fits perfectly","ਫਿਟਿੰਗ ਬਿਲਕੁਲ ਸਹੀ",
+    ["The fit is perfect.","It fits perfectly.","Fits really well, no discomfort."],
+    ["ਫਿਟਿੰਗ ਬਿਲਕੁਲ ਸਹੀ ਹੈ।","ਫਿਟਿੰਗ ਬਹੁਤ ਵਧੀਆ ਹੈ।"]],
+  chew:["Easy to chew now","ਹੁਣ ਚਬਾਉਣਾ ਆਸਾਨ",
+    ["Chewing is so much easier now.","I can chew properly again.","Eating is comfortable again."],
+    ["ਹੁਣ ਚਬਾਉਣਾ ਬਹੁਤ ਆਸਾਨ ਹੋ ਗਿਆ ਹੈ।","ਹੁਣ ਖਾਣਾ ਖਾਣ ਵਿੱਚ ਕੋਈ ਦਿੱਕਤ ਨਹੀਂ।"]],
+  cleanTips:["Good cleaning tips","ਸਫ਼ਾਈ ਦੀ ਵਧੀਆ ਸਲਾਹ",
+    ["Got useful tips on keeping everything clean.","I was shown how to clean properly.","The cleaning advice was really helpful."],
+    ["ਸਫ਼ਾਈ ਕਿਵੇਂ ਰੱਖਣੀ ਹੈ, ਇਸ ਬਾਰੇ ਵਧੀਆ ਸਲਾਹ ਮਿਲੀ।","ਸਫ਼ਾਈ ਦਾ ਸਹੀ ਤਰੀਕਾ ਸਮਝਾਇਆ ਗਿਆ।"]],
+  honest:["Honest about results","ਨਤੀਜੇ ਬਾਰੇ ਇਮਾਨਦਾਰੀ",
+    ["Dr. Karan was honest about what to expect.","Realistic about the results right from the start.","No overpromising, I knew exactly what to expect."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਨੇ ਨਤੀਜੇ ਬਾਰੇ ਇਮਾਨਦਾਰੀ ਨਾਲ ਦੱਸਿਆ।","ਸ਼ੁਰੂ ਤੋਂ ਹੀ ਨਤੀਜੇ ਬਾਰੇ ਸੱਚੀ ਗੱਲ ਦੱਸੀ ਗਈ।"]],
+  plan:["Clear plan & timeline","ਸਾਫ਼ ਯੋਜਨਾ ਅਤੇ ਸਮਾਂ",
+    ["The whole plan and timeline were clear from day one.","I knew exactly what would happen and when.","Dr. Karan laid out the full plan and timeline upfront."],
+    ["ਸ਼ੁਰੂ ਤੋਂ ਹੀ ਪੂਰੀ ਯੋਜਨਾ ਅਤੇ ਸਮਾਂ ਸਾਫ਼ ਦੱਸ ਦਿੱਤਾ ਗਿਆ।","ਕਦੋਂ ਕੀ ਹੋਵੇਗਾ, ਸਭ ਕੁਝ ਪਹਿਲਾਂ ਹੀ ਪਤਾ ਸੀ।"]],
+
+  // Filling
+  invisible:["Can't tell where the filling is","ਫਿਲਿੰਗ ਪਤਾ ਹੀ ਨਹੀਂ ਲੱਗਦੀ",
+    ["Honestly, I can't even tell where the filling is.","You can't make out the filling at all, it blends right in.","The filling is practically invisible."],
+    ["ਸੱਚ ਦੱਸਾਂ ਤਾਂ ਪਤਾ ਹੀ ਨਹੀਂ ਲੱਗਦਾ ਕਿ ਫਿਲਿੰਗ ਕਿੱਥੇ ਹੈ।","ਫਿਲਿੰਗ ਦੰਦ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਮਿਲ ਗਈ ਹੈ ਕਿ ਦਿਖਾਈ ਹੀ ਨਹੀਂ ਦਿੰਦੀ।"]],
+  colour:["Matches my tooth colour","ਦੰਦ ਦੇ ਰੰਗ ਨਾਲ ਮਿਲਦੀ ਹੈ",
+    ["The colour matches my tooth perfectly.","The shade matches my natural tooth.","It's the exact same colour as my tooth."],
+    ["ਫਿਲਿੰਗ ਦਾ ਰੰਗ ਬਿਲਕੁਲ ਦੰਦ ਵਰਗਾ ਹੈ।","ਰੰਗ ਮੇਰੇ ਅਸਲੀ ਦੰਦ ਨਾਲ ਪੂਰਾ ਮਿਲਦਾ ਹੈ।"]],
+  quickEasy:["Quick and easy","ਜਲਦੀ ਅਤੇ ਆਸਾਨ",
+    ["It was quick and easy.","The whole thing was done quickly and smoothly.","Didn't take long at all."],
+    ["ਸਾਰਾ ਕੰਮ ਜਲਦੀ ਅਤੇ ਆਸਾਨੀ ਨਾਲ ਹੋ ਗਿਆ।","ਬਹੁਤ ਘੱਟ ਸਮੇਂ ਵਿੱਚ ਕੰਮ ਹੋ ਗਿਆ।"]],
+
+  // Root canal
+  painless:["Painless / very little pain","ਨਾ ਦੇ ਬਰਾਬਰ ਦਰਦ",
+    ["Hardly felt any pain during the root canal.","The root canal was almost painless.","Barely any pain through the whole procedure."],
+    ["ਰੂਟ ਕੈਨਾਲ ਦੌਰਾਨ ਨਾ ਦੇ ਬਰਾਬਰ ਦਰਦ ਹੋਇਆ।","ਪੂਰੇ ਇਲਾਜ ਦੌਰਾਨ ਬਹੁਤ ਹੀ ਘੱਟ ਦਰਦ ਹੋਇਆ।"]],
+  notScary:["Wasn't scary after all","ਡਰਨ ਵਾਲੀ ਕੋਈ ਗੱਲ ਨਹੀਂ ਸੀ",
+    ["I was nervous about getting a root canal, but there was nothing to be scared of.","Root canals sound scary, but mine was nothing like that.","Was really anxious beforehand, but it turned out to be easy."],
+    ["ਰੂਟ ਕੈਨਾਲ ਦੇ ਨਾਮ ਤੋਂ ਹੀ ਡਰ ਲੱਗਦਾ ਸੀ, ਪਰ ਡਰਨ ਵਾਲੀ ਕੋਈ ਗੱਲ ਨਹੀਂ ਸੀ।","ਪਹਿਲਾਂ ਬਹੁਤ ਘਬਰਾਹਟ ਸੀ, ਪਰ ਇਲਾਜ ਬਹੁਤ ਆਸਾਨ ਰਿਹਾ।"]],
+  toothFine:["Tooth feels fine now","ਹੁਣ ਦੰਦ ਬਿਲਕੁਲ ਠੀਕ",
+    ["My tooth feels completely fine now.","The tooth feels great now.","No more trouble with that tooth."],
+    ["ਹੁਣ ਦੰਦ ਬਿਲਕੁਲ ਠੀਕ ਹੈ।","ਹੁਣ ਉਸ ਦੰਦ ਵਿੱਚ ਕੋਈ ਤਕਲੀਫ਼ ਨਹੀਂ।"]],
+
+  // Extraction
+  barelyFelt:["Didn't feel much","ਬਹੁਤ ਘੱਟ ਮਹਿਸੂਸ ਹੋਇਆ",
+    ["I barely felt anything during the extraction.","The extraction was much easier than I thought.","Hardly felt a thing."],
+    ["ਦੰਦ ਕੱਢਣ ਵੇਲੇ ਬਹੁਤ ਘੱਟ ਮਹਿਸੂਸ ਹੋਇਆ।","ਜਿੰਨਾ ਸੋਚਿਆ ਸੀ, ਉਸ ਤੋਂ ਕਿਤੇ ਆਸਾਨ ਰਿਹਾ।"]],
+  overQuick:["Over quickly","ਜਲਦੀ ਹੋ ਗਿਆ",
+    ["It was over in no time.","The tooth came out quickly.","Done before I knew it."],
+    ["ਪਲਾਂ ਵਿੱਚ ਹੀ ਕੰਮ ਹੋ ਗਿਆ।","ਦੰਦ ਬਹੁਤ ਜਲਦੀ ਕੱਢ ਦਿੱਤਾ ਗਿਆ।"]],
+
+  // Surgical extraction
+  lessPain:["Less pain than expected","ਉਮੀਦ ਤੋਂ ਘੱਟ ਦਰਦ",
+    ["There was much less pain than I expected.","It hurt far less than I thought it would.","Way less painful than I imagined."],
+    ["ਜਿੰਨਾ ਸੋਚਿਆ ਸੀ, ਉਸ ਤੋਂ ਬਹੁਤ ਘੱਟ ਦਰਦ ਹੋਇਆ।","ਉਮੀਦ ਤੋਂ ਕਿਤੇ ਘੱਟ ਦਰਦ ਹੋਇਆ।"]],
+  informed:["Kept me informed","ਹਰ ਕਦਮ ਬਾਰੇ ਦੱਸਿਆ",
+    ["Dr. Karan told me what was happening at every step.","I was kept informed throughout.","Every step was explained as it happened."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਹਰ ਕਦਮ ਬਾਰੇ ਦੱਸਦੇ ਰਹੇ।","ਇਲਾਜ ਦੌਰਾਨ ਹਰ ਗੱਲ ਬਾਰੇ ਜਾਣਕਾਰੀ ਮਿਲਦੀ ਰਹੀ।"]],
+  healed:["Healed well","ਜਲਦੀ ਠੀਕ ਹੋ ਗਿਆ",
+    ["It healed well with no problems.","Healing went smoothly.","Recovered quickly without any issues."],
+    ["ਜ਼ਖ਼ਮ ਬਹੁਤ ਵਧੀਆ ਤਰੀਕੇ ਨਾਲ ਠੀਕ ਹੋ ਗਿਆ।","ਬਿਨਾਂ ਕਿਸੇ ਦਿੱਕਤ ਦੇ ਜਲਦੀ ਠੀਕ ਹੋ ਗਿਆ।"]],
+
+  // Scaling & polishing
+  fresh:["Teeth feel fresh","ਦੰਦ ਤਾਜ਼ਾ ਮਹਿਸੂਸ ਹੁੰਦੇ",
+    ["My teeth feel so fresh and clean.","Teeth feel smooth and fresh now.","My mouth feels really fresh."],
+    ["ਦੰਦ ਬਹੁਤ ਸਾਫ਼ ਅਤੇ ਤਾਜ਼ਾ ਮਹਿਸੂਸ ਹੁੰਦੇ ਹਨ।","ਹੁਣ ਮੂੰਹ ਬਿਲਕੁਲ ਤਾਜ਼ਾ ਲੱਗਦਾ ਹੈ।"]],
+  stains:["Stains gone","ਦਾਗ਼ ਸਾਫ਼ ਹੋ ਗਏ",
+    ["The stains are completely gone.","The stains came off really well.","My teeth look so much cleaner without the stains."],
+    ["ਦੰਦਾਂ ਦੇ ਦਾਗ਼ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਫ਼ ਹੋ ਗਏ।","ਦਾਗ਼ ਅਤੇ ਪੀਲਾਪਣ ਸਾਫ਼ ਹੋ ਗਿਆ।"]],
+  brushTips:["Good brushing tips","ਬੁਰਸ਼ ਕਰਨ ਦੀ ਵਧੀਆ ਸਲਾਹ",
+    ["Got some really useful brushing tips too.","Also learned the right way to brush.","The brushing advice was really helpful."],
+    ["ਬੁਰਸ਼ ਕਰਨ ਦਾ ਸਹੀ ਤਰੀਕਾ ਵੀ ਦੱਸਿਆ ਗਿਆ।","ਦੰਦਾਂ ਦੀ ਦੇਖਭਾਲ ਬਾਰੇ ਵਧੀਆ ਸਲਾਹ ਮਿਲੀ।"]],
+
+  // Deep cleaning
+  gums:["Gums feel better","ਮਸੂੜੇ ਹੁਣ ਬਿਹਤਰ",
+    ["My gums feel much better now.","Gums feel healthier already.","Already feeling a difference in my gums."],
+    ["ਮਸੂੜੇ ਹੁਣ ਬਹੁਤ ਬਿਹਤਰ ਮਹਿਸੂਸ ਹੁੰਦੇ ਹਨ।","ਮਸੂੜਿਆਂ ਵਿੱਚ ਬਹੁਤ ਫ਼ਰਕ ਮਹਿਸੂਸ ਹੋ ਰਿਹਾ ਹੈ।"]],
+  gumTips:["Good gum-care advice","ਮਸੂੜਿਆਂ ਦੀ ਸੰਭਾਲ ਦੀ ਸਲਾਹ",
+    ["Got clear advice on looking after my gums.","The gum-care tips were really useful.","Learned how to take better care of my gums."],
+    ["ਮਸੂੜਿਆਂ ਦੀ ਸੰਭਾਲ ਬਾਰੇ ਵਧੀਆ ਸਲਾਹ ਮਿਲੀ।","ਮਸੂੜਿਆਂ ਦਾ ਖਿਆਲ ਕਿਵੇਂ ਰੱਖਣਾ ਹੈ, ਇਹ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝਾਇਆ ਗਿਆ।"]],
+
+  // Implant
+  costs:["Costs explained upfront","ਖਰਚਾ ਪਹਿਲਾਂ ਦੱਸਿਆ",
+    ["The cost was explained upfront, no hidden charges.","Very transparent about the costs.","No surprises on the bill, everything was explained beforehand."],
+    ["ਖਰਚਾ ਪਹਿਲਾਂ ਹੀ ਸਾਫ਼ ਦੱਸ ਦਿੱਤਾ ਗਿਆ, ਕੋਈ ਲੁਕਿਆ ਖਰਚਾ ਨਹੀਂ।","ਖਰਚੇ ਬਾਰੇ ਪੂਰੀ ਪਾਰਦਰਸ਼ਤਾ ਰੱਖੀ ਗਈ।"]],
+  realTooth:["Feels like a real tooth","ਅਸਲੀ ਦੰਦ ਵਰਗਾ",
+    ["The implant feels just like a real tooth.","Honestly, it feels like my own tooth.","Can't feel any difference from a natural tooth."],
+    ["ਇੰਪਲਾਂਟ ਬਿਲਕੁਲ ਅਸਲੀ ਦੰਦ ਵਰਗਾ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ।","ਆਪਣੇ ਦੰਦ ਅਤੇ ਇੰਪਲਾਂਟ ਵਿੱਚ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਲੱਗਦਾ।"]],
+  smooth:["Smooth procedure","ਆਸਾਨ ਪ੍ਰਕਿਰਿਆ",
+    ["The procedure went really smoothly.","Everything went smoothly from start to finish.","The procedure was much smoother than I expected."],
+    ["ਸਾਰੀ ਪ੍ਰਕਿਰਿਆ ਬਹੁਤ ਆਸਾਨੀ ਨਾਲ ਹੋ ਗਈ।","ਸ਼ੁਰੂ ਤੋਂ ਅਖੀਰ ਤੱਕ ਸਭ ਕੁਝ ਵਧੀਆ ਰਿਹਾ।"]],
+
+  // Veneers
+  loveSmile:["Love my new smile","ਨਵੀਂ ਮੁਸਕਾਨ ਬਹੁਤ ਪਸੰਦ",
+    ["I absolutely love my new smile.","So happy with how my smile looks now.","My smile looks amazing now."],
+    ["ਮੈਨੂੰ ਆਪਣੀ ਨਵੀਂ ਮੁਸਕਾਨ ਬਹੁਤ ਪਸੰਦ ਹੈ।","ਹੁਣ ਮੁਸਕਾਨ ਬਹੁਤ ਸੋਹਣੀ ਲੱਗਦੀ ਹੈ।"]],
+
+  // Whitening
+  whiter:["Visibly whiter","ਦੰਦ ਸਾਫ਼ ਚਿੱਟੇ ਹੋਏ",
+    ["My teeth are visibly whiter.","There's a noticeable difference in how white my teeth are.","My teeth look so much brighter now."],
+    ["ਦੰਦ ਸਾਫ਼ ਤੌਰ ’ਤੇ ਚਿੱਟੇ ਹੋ ਗਏ ਹਨ।","ਦੰਦਾਂ ਦੇ ਚਿੱਟੇਪਣ ਵਿੱਚ ਵੱਡਾ ਫ਼ਰਕ ਦਿਖਦਾ ਹੈ।"]],
+  comfortable:["Comfortable","ਆਰਾਮਦਾਇਕ",
+    ["The whole process was comfortable.","No discomfort during the treatment.","Very comfortable throughout."],
+    ["ਸਾਰੀ ਪ੍ਰਕਿਰਿਆ ਬਹੁਤ ਆਰਾਮਦਾਇਕ ਰਹੀ।","ਇਲਾਜ ਦੌਰਾਨ ਕੋਈ ਤਕਲੀਫ਼ ਨਹੀਂ ਹੋਈ।"]],
+
+  // Orthodontics
+  progress:["Can see progress","ਫ਼ਰਕ ਦਿਖ ਰਿਹਾ ਹੈ",
+    ["I can already see the progress.","My teeth are visibly straighter already.","Really happy with the progress so far."],
+    ["ਹੁਣੇ ਤੋਂ ਹੀ ਫ਼ਰਕ ਦਿਖਾਈ ਦੇ ਰਿਹਾ ਹੈ।","ਦੰਦ ਹੌਲੀ-ਹੌਲੀ ਸਿੱਧੇ ਹੋ ਰਹੇ ਹਨ।"]],
+  followups:["Regular follow-ups","ਨਿਯਮਤ ਫਾਲੋ-ਅੱਪ",
+    ["Follow-up visits are always on track.","The regular check-ins are well organised.","Every follow-up has been smooth."],
+    ["ਫਾਲੋ-ਅੱਪ ਵਿਜ਼ਿਟਾਂ ਸਮੇਂ ਸਿਰ ਅਤੇ ਵਧੀਆ ਹੁੰਦੀਆਂ ਹਨ।","ਹਰ ਫਾਲੋ-ਅੱਪ ਵਿੱਚ ਪੂਰਾ ਧਿਆਨ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।"]],
+
+  // Dentures
+  comfyFit:["Comfortable fit","ਆਰਾਮਦਾਇਕ ਫਿਟਿੰਗ",
+    ["The dentures fit comfortably.","They're comfortable to wear all day.","Very comfortable fit."],
+    ["ਨਕਲੀ ਦੰਦ ਬਹੁਤ ਆਰਾਮ ਨਾਲ ਫਿਟ ਹੁੰਦੇ ਹਨ।","ਸਾਰਾ ਦਿਨ ਪਹਿਨਣ ਵਿੱਚ ਆਰਾਮਦਾਇਕ ਹਨ।"]],
+  adjusted:["Adjusted well","ਵਧੀਆ ਤਰ੍ਹਾਂ ਠੀਕ ਕੀਤੇ",
+    ["Adjustments were done patiently until they felt right.","They were adjusted until they felt just right.","Adjustments were quick and made a real difference."],
+    ["ਜਦੋਂ ਤੱਕ ਆਰਾਮ ਨਾ ਆਇਆ, ਧੀਰਜ ਨਾਲ ਠੀਕ ਕਰਦੇ ਰਹੇ।","ਫਿਟਿੰਗ ਨੂੰ ਵਧੀਆ ਤਰੀਕੇ ਨਾਲ ਠੀਕ ਕੀਤਾ ਗਿਆ।"]],
+
+  // Consultation
+  thorough:["Thorough check-up","ਪੂਰੀ ਜਾਂਚ",
+    ["The check-up was really thorough.","Every tooth was checked properly.","Very detailed check-up."],
+    ["ਦੰਦਾਂ ਦੀ ਜਾਂਚ ਬਹੁਤ ਧਿਆਨ ਨਾਲ ਕੀਤੀ ਗਈ।","ਹਰ ਦੰਦ ਚੰਗੀ ਤਰ੍ਹਾਂ ਚੈੱਕ ਕੀਤਾ ਗਿਆ।"]],
+  noRush:["Didn't feel rushed","ਕੋਈ ਜਲਦਬਾਜ਼ੀ ਨਹੀਂ",
+    ["Never felt rushed.","Dr. Karan gave me proper time.","Took the time to hear me out properly."],
+    ["ਕੋਈ ਜਲਦਬਾਜ਼ੀ ਨਹੀਂ ਕੀਤੀ, ਪੂਰਾ ਸਮਾਂ ਦਿੱਤਾ।","ਡਾ. ਕਰਨ ਜੀ ਨੇ ਮੇਰੀ ਪੂਰੀ ਗੱਲ ਧਿਆਨ ਨਾਲ ਸੁਣੀ।"]],
+  options:["Options explained","ਵਿਕਲਪ ਸਮਝਾਏ",
+    ["All my options were explained clearly.","Dr. Karan walked me through every option.","I understood all my options before deciding."],
+    ["ਇਲਾਜ ਦੇ ਸਾਰੇ ਵਿਕਲਪ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝਾਏ ਗਏ।","ਫ਼ੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਵਿਕਲਪ ਬਾਰੇ ਦੱਸਿਆ ਗਿਆ।"]],
+  honestAdvice:["Honest advice","ਇਮਾਨਦਾਰ ਸਲਾਹ",
+    ["Got honest advice, nothing unnecessary was pushed.","Very honest advice.","Only what I actually needed was suggested."],
+    ["ਬਹੁਤ ਇਮਾਨਦਾਰ ਸਲਾਹ ਮਿਲੀ।","ਸਿਰਫ਼ ਉਹੀ ਇਲਾਜ ਦੱਸਿਆ ਜੋ ਸੱਚਮੁੱਚ ਲੋੜੀਂਦਾ ਸੀ।"]]
+};
+
+const COMMON = ["doctor","expert","explained","clean","staff","recommend"];
+
+/* Treatments: [English button, Punjabi button, English "my …", Punjabi name (works before ਲਈ / ਦਾ), treatment chips] */
+const TX = {
+  filling:["Filling","ਫਿਲਿੰਗ","filling","ਫਿਲਿੰਗ",["invisible","colour","bite","quickEasy"]],
+  rct:["Root canal (RCT)","ਰੂਟ ਕੈਨਾਲ (RCT)","root canal (RCT)","ਰੂਟ ਕੈਨਾਲ (RCT)",["painless","notScary","gentle","toothFine"]],
+  extraction:["Tooth removal","ਦੰਦ ਕਢਵਾਉਣਾ","tooth extraction","ਦੰਦ ਕਢਵਾਉਣ",["barelyFelt","overQuick","gentle","aftercare"]],
+  surgical:["Surgical extraction","ਸਰਜੀਕਲ ਦੰਦ ਕਢਵਾਉਣਾ","surgical extraction","ਸਰਜੀਕਲ ਤਰੀਕੇ ਨਾਲ ਦੰਦ ਕਢਵਾਉਣ",["lessPain","careful","informed","healed"]],
+  scaling:["Cleaning & polishing","ਸਫ਼ਾਈ ਅਤੇ ਪਾਲਿਸ਼","teeth cleaning","ਦੰਦਾਂ ਦੀ ਸਫ਼ਾਈ",["fresh","stains","gentle","brushTips"]],
+  deep:["Deep cleaning","ਡੀਪ ਕਲੀਨਿੰਗ","deep cleaning","ਡੀਪ ਕਲੀਨਿੰਗ",["gums","gentle","careful","gumTips"]],
+  implant:["Dental implant","ਡੈਂਟਲ ਇੰਪਲਾਂਟ","dental implant","ਡੈਂਟਲ ਇੰਪਲਾਂਟ",["plan","costs","realTooth","smooth"]],
+  crown:["Crown / cap","ਕ੍ਰਾਊਨ / ਕੈਪ","crown","ਕ੍ਰਾਊਨ (ਕੈਪ)",["natural","fit","bite","careful"]],
+  bridge:["Bridge","ਬ੍ਰਿਜ","bridge","ਡੈਂਟਲ ਬ੍ਰਿਜ",["natural","fit","chew","cleanTips"]],
+  veneers:["Veneers","ਵੀਨੀਅਰ","veneers","ਵੀਨੀਅਰ",["natural","honest","loveSmile","careful"]],
+  whitening:["Teeth whitening","ਦੰਦ ਚਿੱਟੇ ਕਰਨਾ","teeth whitening","ਦੰਦ ਚਿੱਟੇ ਕਰਵਾਉਣ",["whiter","comfortable","honest","aftercare"]],
+  ortho:["Braces / aligners","ਬ੍ਰੇਸਿਜ਼ / ਅਲਾਈਨਰ","orthodontic treatment","ਦੰਦ ਸਿੱਧੇ ਕਰਵਾਉਣ",["plan","progress","followups","cleanTips"]],
+  dentures:["Dentures","ਨਕਲੀ ਦੰਦ","dentures","ਨਕਲੀ ਦੰਦ ਲਗਵਾਉਣ",["comfyFit","natural","chew","adjusted"]],
+  consult:["Check-up / consultation","ਦੰਦਾਂ ਦੀ ਜਾਂਚ","check-up","ਦੰਦਾਂ ਦੀ ਜਾਂਚ",["thorough","noRush","options","honestAdvice"]],
+  other:["Other","ਹੋਰ","dental treatment","ਦੰਦਾਂ ਦੇ ਇਲਾਜ",["gentle","careful","aftercare"]]
+};
+
+/* Openings and endings, by star rating */
+const OPEN = {
+  en:{
+    5:["Really happy with my {x} at Dr. Karan Dental Clinic.","Had my {x} done at Dr. Karan Dental Clinic and I'm very happy with it.","Great experience getting my {x} done here.","Went to Dr. Karan Dental Clinic in Samana for my {x}, and it was a really good experience."],
+    4:["Good experience getting my {x} done at Dr. Karan Dental Clinic.","Had my {x} done here, and overall it went well.","Visited Dr. Karan Dental Clinic for my {x}. A good experience overall."],
+    low:["Visited Dr. Karan Dental Clinic for my {x}.","Had my {x} done here."]
+  },
+  pa:{
+    5:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ ਅਤੇ ਤਜਰਬਾ ਬਹੁਤ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਸ਼ਾਨਦਾਰ ਰਿਹਾ।","{x} ਲਈ ਡਾ. ਕਰਨ ਜੀ ਕੋਲ ਆਏ ਸੀ, ਬਹੁਤ ਖੁਸ਼ ਹਾਂ।"],
+    4:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ, ਤਜਰਬਾ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਕੁੱਲ ਮਿਲਾ ਕੇ ਵਧੀਆ ਰਿਹਾ।"],
+    low:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ।"]
+  }
+};
+const CLOSE = {
+  en:{5:["Thank you, Dr. Karan and team!","Really happy with how it turned out.","Very glad I came here.","Thanks to the whole team!"],4:["Thanks to the team.","Happy with the treatment overall.","Overall, a good visit."],low:[]},
+  pa:{5:["ਡਾ. ਕਰਨ ਜੀ ਅਤੇ ਪੂਰੀ ਟੀਮ ਦਾ ਬਹੁਤ-ਬਹੁਤ ਧੰਨਵਾਦ।","ਇਲਾਜ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।","ਬਹੁਤ ਖੁਸ਼ ਹਾਂ ਕਿ ਇੱਥੇ ਆਏ।"],4:["ਟੀਮ ਦਾ ਧੰਨਵਾਦ।","ਕੁੱਲ ਮਿਲਾ ਕੇ ਇਲਾਜ ਤੋਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।"],low:[]}
+};
+
+/* Lead-ins when the patient had several treatments, so each part of the review clearly refers to one of them */
+const LEAD = {
+  en:{ first:["First, the {n}.","Starting with the {n}."], next:["Then the {n}.","Next, the {n}.","And the {n}?"] },
+  pa:{ first:["ਪਹਿਲਾਂ {n} ਦੀ ਗੱਲ ਕਰੀਏ ਤਾਂ "], next:["{n} ਦੀ ਗੱਲ ਕਰੀਏ ਤਾਂ ","ਫਿਰ {n} ਦੀ ਵਾਰੀ ਆਈ। "] }
+};
+
+/* ---------- State ---------- */
+let txs = [], stars = 0, edited = false;
+const picked = new Set();
+
+/* ---------- Building the review ---------- */
+// After the doctor has been named once, later sentences say "He" / "ਉਹ" instead of repeating the name.
+function usePronouns(sentences) {
+  let named = false;
+  return sentences.map(s => {
+    if (P()) {
+      if (!s.startsWith("ਡਾ. ਕਰਨ ਜੀ")) { if (s.includes("ਡਾ. ਕਰਨ ਜੀ")) named = true; return s; }
+      if (!named) { named = true; return s; }
+      return s.replace(/^ਡਾ\. ਕਰਨ ਜੀ ਨੇ/, "ਉਨ੍ਹਾਂ ਨੇ").replace(/^ਡਾ\. ਕਰਨ ਜੀ ਦਾ/, "ਉਨ੍ਹਾਂ ਦਾ").replace(/^ਡਾ\. ਕਰਨ ਜੀ /, "ਉਹ ");
+    }
+    if (!s.startsWith("Dr. Karan")) { if (s.includes("Dr. Karan")) named = true; return s; }
+    if (!named) { named = true; return s; }
+    return s.replace(/^Dr\. Karan /, "He ");
+  });
+}
+
+function joinList(arr) {
+  if (arr.length < 2) return arr[0];
+  return arr.slice(0, -1).join(", ") + (P() ? " ਅਤੇ " : " and ") + arr[arr.length - 1];
+}
+// Each chip belongs to the first selected treatment that offers it (no duplicates across treatments)
+function chipGroups() {
+  const seen = new Set();
+  return txs.map(k => {
+    const ids = TX[k][4].filter(id => !seen.has(id));
+    ids.forEach(id => seen.add(id));
+    return [k, ids];
+  });
+}
+
+function buildReview() {
+  const L = P() ? "pa" : "en";
+  const tier = stars >= 5 ? 5 : stars === 4 ? 4 : "low";
+  const say = id => pick(CHIPS[id][P() ? 3 : 2]);
+  const has = id => picked.has(id);
+  const nameOf = k => TX[k][P() ? 3 : 2];
+
+  // "Other" isn't named in the review when real treatments were also chosen
+  const named = txs.filter(k => k !== "other" || txs.length === 1);
+  const multi = named.length > 1;
+
+  const treatmentPart = [];
+  chipGroups()
+    .map(([k, ids]) => [k, shuffle(ids.filter(has)).map(say)])
+    .filter(([, s]) => s.length)
+    .forEach(([k, sents], i) => {
+      if (multi && k !== "other") {
+        const lead = pick(LEAD[L][i === 0 ? "first" : "next"]).replace("{n}", nameOf(k));
+        if (P()) sents[0] = lead + sents[0];
+        else treatmentPart.push(lead);
+      }
+      treatmentPart.push(...sents);
+    });
+  const doctorPart = shuffle(["doctor","expert","explained"].filter(has)).map(say);
+  const clinicPart = shuffle(["clean","staff"].filter(has)).map(say);
+  const own = document.getElementById("own").value.trim().replace(/\s+/g, " ");
+  const ownLine = own ? own + (/[.!?।]$/.test(own) ? "" : (/[਀-੿]/.test(own) ? "।" : ".")) : "";
+
+  // Vary the order of the middle so no two reviews read the same way
+  const middle = Math.random() < 0.5
+    ? [...treatmentPart, ...doctorPart, ...clinicPart]
+    : [...doctorPart, ...treatmentPart, ...clinicPart];
+
+  const opener = pick(OPEN[L][tier]).replace("{x}", joinList(named.map(nameOf)));
+  const ending = [];
+  if (ownLine) ending.push(ownLine);
+  if (has("recommend")) ending.push(say("recommend"));
+  const closers = CLOSE[L][tier];
+  if (closers.length && Math.random() < 0.75) ending.push(pick(closers));
+
+  // Low ratings: the patient's own words lead
+  const body = tier === "low" ? [ownLine, ...middle].filter(Boolean) : usePronouns([...middle, ...ending]);
+  const all = tier === "low" ? [opener, ...body, ...(has("recommend") ? [say("recommend")] : [])] : [opener, ...body];
+  return all.join(" ");
+}
+
+function refresh(force) {
+  const card = document.getElementById("reviewCard");
+  if (!txs.length || !stars) { card.classList.add("hidden"); return; }
+  const wasHidden = card.classList.contains("hidden");
+  card.classList.remove("hidden");
+  if (!edited || force) {
+    const box = document.getElementById("review");
+    box.value = buildReview();
+    autosize(box);
+    edited = false;
+  }
+  renderTip();
+  document.getElementById("status").textContent = "";
+  if (wasHidden) setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+}
+function renderTip() {
+  const tip = document.getElementById("tip");
+  tip.innerHTML = "";
+  const title = document.createElement("div");
+  title.className = "tiptitle";
+  title.textContent = t("tipTitle");
+  const ol = document.createElement("ol");
+  [[t("tip1").replace("{s}", stars), ""], [t("tip2"), t("tip2sub")], [t("tip3"), t("tip3sub")]].forEach(([main, sub]) => {
+    const li = document.createElement("li");
+    li.textContent = main;
+    if (sub) { const s = document.createElement("span"); s.textContent = " — " + sub; li.appendChild(s); }
+    ol.appendChild(li);
+  });
+  tip.append(title, ol);
+}
+function autosize(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + 4 + "px"; }
+
+/* ---------- Rendering ---------- */
+function renderTreatments() {
+  const grid = document.getElementById("txGrid");
+  grid.innerHTML = "";
+  Object.keys(TX).forEach(key => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.textContent = TX[key][P() ? 1 : 0];
+    b.setAttribute("aria-pressed", txs.includes(key));
+    b.addEventListener("click", () => {
+      txs = txs.includes(key) ? txs.filter(k => k !== key) : [...txs, key];
+      // Forget chips that no longer belong to any selected treatment
+      const allowed = new Set([...COMMON, ...txs.flatMap(k => TX[k][4])]);
+      [...picked].forEach(id => { if (!allowed.has(id)) picked.delete(id); });
+      renderTreatments(); renderChips(); refresh(true);
+    });
+    grid.appendChild(b);
+  });
+}
+
+function renderStars() {
+  const box = document.getElementById("stars");
+  box.innerHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "star" + (i <= stars ? " on" : "");
+    b.textContent = "★";
+    b.setAttribute("aria-label", i + " star" + (i > 1 ? "s" : ""));
+    b.addEventListener("click", () => { stars = i; renderStars(); renderChips(); refresh(true); });
+    box.appendChild(b);
+  }
+  document.getElementById("starLabel").textContent = U.starNames[P() ? 1 : 0][stars] || "";
+}
+
+function renderChips() {
+  const card = document.getElementById("chipCard");
+  if (!txs.length) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  const low = stars > 0 && stars <= 3;
+  document.getElementById("sorry").classList.toggle("hidden", !low);
+  const own = document.getElementById("own");
+  own.placeholder = low ? t("ownPhLow") : t("ownPh");
+  if (low) { own.classList.remove("hidden"); document.getElementById("ownToggle").classList.add("hidden"); }
+
+  const box = document.getElementById("chips");
+  box.innerHTML = "";
+  box.style.display = "block";
+  const groups = [...chipGroups().filter(([, ids]) => ids.length).map(([k, ids]) => [TX[k][P() ? 1 : 0], ids]), [t("gOverall"), COMMON]];
+  groups.forEach(([heading, ids]) => {
+    const head = document.createElement("div");
+    head.className = "chiphead";
+    head.textContent = heading;
+    const row = document.createElement("div");
+    row.className = "chips";
+    ids.forEach(id => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.textContent = CHIPS[id][P() ? 1 : 0];
+      b.setAttribute("aria-pressed", picked.has(id));
+      b.addEventListener("click", () => {
+        picked.has(id) ? picked.delete(id) : picked.add(id);
+        b.setAttribute("aria-pressed", picked.has(id));
+        refresh();
+      });
+      row.appendChild(b);
+    });
+    box.append(head, row);
+  });
+}
+
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  renderTreatments(); renderStars(); renderChips(); refresh(true);
+}
+
+/* ---------- Events ---------- */
+document.getElementById("language").addEventListener("change", e => { lang = e.target.value; applyLanguage(); });
+document.getElementById("ownToggle").addEventListener("click", e => {
+  e.target.classList.add("hidden");
+  const own = document.getElementById("own");
+  own.classList.remove("hidden"); own.focus();
+});
+document.getElementById("own").addEventListener("input", () => refresh(true));
+document.getElementById("review").addEventListener("input", e => { edited = true; autosize(e.target); });
+document.getElementById("shuffle").addEventListener("click", () => refresh(true));
+
+document.getElementById("post").addEventListener("click", () => {
+  const text = document.getElementById("review").value.trim();
+  const status = document.getElementById("status");
+  if (!text) { status.textContent = t("empty"); return; }
+  // Copy synchronously so phones don't block the Google tab that opens next
+  let copied = false;
+  const temp = document.createElement("textarea");
+  temp.value = text; temp.setAttribute("readonly", "");
+  temp.style.position = "fixed"; temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select(); temp.setSelectionRange(0, text.length);
+  try { copied = document.execCommand("copy"); } catch (e) {}
+  temp.remove();
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(() => {}); copied = true; }
+  status.textContent = copied ? t("copied") : t("notCopied");
+  window.open(GOOGLE_REVIEW_URL, "_blank", "noopener");
+});
+
+/* ---------- Admin QR (open the page with ?admin=1) ---------- */
+if (new URLSearchParams(location.search).get("admin") === "1") {
+  document.getElementById("adminQR").classList.remove("hidden");
+  const node = document.getElementById("qr");
+  if (typeof QRCode === "undefined") node.textContent = "QR code library could not load.";
+  else new QRCode(node, { text: location.origin + location.pathname, width: 190, height: 190, colorDark: "#3e3028", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+}
+document.getElementById("downloadQR").addEventListener("click", () => {
+  const canvas = document.querySelector("#qr canvas"), img = document.querySelector("#qr img");
+  const url = canvas?.toDataURL("image/png") || img?.src;
+  if (!url) { alert("QR code is not ready yet."); return; }
+  const a = document.createElement("a"); a.href = url; a.download = "Dr-Karan-Dental-Clinic-Review-QR.png"; a.click();
+});
+
+applyLanguage();
+</script>
+</body></html>
