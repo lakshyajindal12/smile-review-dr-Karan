@@ -32,6 +32,7 @@ body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,Helvet
 .hint{color:var(--muted);font-size:13px;margin:-6px 0 10px 33px}
 .chiphead{font-size:13px;font-weight:800;color:var(--brown);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 8px}
 .chiphead:first-child{margin-top:0}
+.ownlabel{font-weight:700;font-size:14px;margin-top:16px}
 .linkbtn{background:none;border:0;color:var(--brown);font:inherit;font-weight:700;font-size:14px;padding:12px 0 0;cursor:pointer}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font:inherit;font-size:15px;line-height:1.55;color:var(--dark);resize:vertical}
 #own{min-height:70px;margin-top:10px}
@@ -79,8 +80,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px}
     <div class="q"><span class="num">3</span><span data-t="q3"></span></div>
     <div id="sorry" class="sorry hidden" data-t="sorry"></div>
     <div class="chips" id="chips"></div>
-    <button class="linkbtn" id="ownToggle" data-t="addOwn"></button>
-    <textarea id="own" class="hidden"></textarea>
+    <div class="ownlabel" data-t="addOwn"></div>
+    <textarea id="own"></textarea>
   </section>
 
   <section class="card hidden" id="reviewCard">
@@ -120,8 +121,8 @@ const U = {
   q2:["How was your experience?","ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"],
   q3:["What stood out? Tap any that are true","ਕੀ ਚੰਗਾ ਲੱਗਿਆ? ਜੋ ਸੱਚ ਹੈ ਉਹ ਚੁਣੋ"],
   q4:["Your review is ready","ਤੁਹਾਡਾ ਰਿਵਿਊ ਤਿਆਰ ਹੈ"],
-  addOwn:["+ Add something in your own words","+ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਕੁਝ ਜੋੜੋ"],
-  ownPh:["Anything you'd like to add (optional)","ਜੋ ਵੀ ਦੱਸਣਾ ਚਾਹੋ (ਵਿਕਲਪਿਕ)"],
+  addOwn:["✍️ Add one line in your own words. It makes your review truly yours (optional)","✍️ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਇੱਕ ਲਾਈਨ ਜੋੜੋ। ਇਸ ਨਾਲ ਰਿਵਿਊ ਸੱਚਮੁੱਚ ਤੁਹਾਡਾ ਬਣੇਗਾ (ਵਿਕਲਪਿਕ)"],
+  ownPh:["e.g. how you feel now, or what you liked most","ਜਿਵੇਂ: ਹੁਣ ਕਿਵੇਂ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ, ਜਾਂ ਸਭ ਤੋਂ ਵਧੀਆ ਕੀ ਲੱਗਿਆ"],
   ownPhLow:["What could we have done better? Your honest words help us improve.","ਅਸੀਂ ਕੀ ਬਿਹਤਰ ਕਰ ਸਕਦੇ ਸੀ? ਤੁਹਾਡੀ ਸੱਚੀ ਗੱਲ ਸਾਡੀ ਮਦਦ ਕਰੇਗੀ।"],
   sorry:["We're sorry your visit wasn't perfect. Please tell us honestly in your own words below. You can still post your review on Google.","ਸਾਨੂੰ ਅਫ਼ਸੋਸ ਹੈ ਕਿ ਤੁਹਾਡੀ ਵਿਜ਼ਿਟ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਧੀਆ ਨਹੀਂ ਰਹੀ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸੱਚ ਦੱਸੋ। ਤੁਸੀਂ ਫਿਰ ਵੀ Google ’ਤੇ ਰਿਵਿਊ ਪਾ ਸਕਦੇ ਹੋ।"],
   editable:["You can edit any words","ਤੁਸੀਂ ਕੋਈ ਵੀ ਸ਼ਬਦ ਬਦਲ ਸਕਦੇ ਹੋ"],
@@ -144,23 +145,23 @@ const t = k => U[k][P() ? 1 : 0];
 const CHIPS = {
   // Common to every treatment
   doctor:["Polite, caring doctor","ਨਿਮਰ ਅਤੇ ਖਿਆਲ ਰੱਖਣ ਵਾਲੇ ਡਾਕਟਰ",
-    ["Dr. Karan is very polite and caring.","Dr. Karan is a very kind and polite doctor.","Dr. Karan was calm and caring throughout."],
-    ["ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਿਮਰ ਅਤੇ ਖਿਆਲ ਰੱਖਣ ਵਾਲੇ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਰਮ ਸੁਭਾਅ ਵਾਲੇ ਡਾਕਟਰ ਹਨ।"]],
+    ["Dr. Karan is very polite and caring.","Dr. Karan is a very kind and polite doctor.","Dr. Karan was calm and caring throughout.","Such a polite, caring doctor.","Dr. Karan is genuinely caring and very polite.","Really liked how polite and caring Dr. Karan is."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਿਮਰ ਅਤੇ ਖਿਆਲ ਰੱਖਣ ਵਾਲੇ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਰਮ ਸੁਭਾਅ ਵਾਲੇ ਡਾਕਟਰ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਮਰੀਜ਼ ਦਾ ਪੂਰਾ ਖਿਆਲ ਰੱਖਦੇ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਹੀ ਨਿਮਰ ਅਤੇ ਹਮਦਰਦ ਡਾਕਟਰ ਹਨ।"]],
   expert:["Very experienced","ਬਹੁਤ ਤਜਰਬੇਕਾਰ",
-    ["Dr. Karan clearly knows his work.","You can tell Dr. Karan is very experienced.","Dr. Karan is very skilled and knowledgeable."],
-    ["ਡਾ. ਕਰਨ ਜੀ ਆਪਣੇ ਕੰਮ ਦੇ ਮਾਹਿਰ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਤਜਰਬੇਕਾਰ ਅਤੇ ਜਾਣਕਾਰ ਹਨ।"]],
+    ["Dr. Karan clearly knows his work.","You can tell Dr. Karan is very experienced.","Dr. Karan is very skilled and knowledgeable.","Very experienced doctor, you feel in safe hands.","Dr. Karan really knows what he's doing.","Felt like I was in experienced hands."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਆਪਣੇ ਕੰਮ ਦੇ ਮਾਹਿਰ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਤਜਰਬੇਕਾਰ ਅਤੇ ਜਾਣਕਾਰ ਹਨ।","ਡਾ. ਕਰਨ ਜੀ ਨੂੰ ਆਪਣੇ ਕੰਮ ਦੀ ਪੂਰੀ ਸਮਝ ਹੈ।","ਤਜਰਬੇਕਾਰ ਹੱਥਾਂ ਵਿੱਚ ਹੋਣ ਦਾ ਅਹਿਸਾਸ ਹੋਇਆ।"]],
   explained:["Explained everything","ਹਰ ਗੱਲ ਸਮਝਾਈ",
-    ["Dr. Karan explained everything clearly before starting.","Everything was explained in simple words.","Dr. Karan took the time to explain everything."],
-    ["ਡਾ. ਕਰਨ ਜੀ ਨੇ ਹਰ ਗੱਲ ਆਸਾਨ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝਾਈ।","ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝਾਇਆ ਗਿਆ।"]],
+    ["Dr. Karan explained everything clearly before starting.","Everything was explained in simple words.","Dr. Karan took the time to explain everything.","Every step was explained, so I knew what was happening.","Loved that everything was explained properly.","Got a clear explanation of what was going to be done."],
+    ["ਡਾ. ਕਰਨ ਜੀ ਨੇ ਹਰ ਗੱਲ ਆਸਾਨ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝਾਈ।","ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝਾਇਆ ਗਿਆ।","ਹਰ ਕਦਮ ਬਾਰੇ ਪਹਿਲਾਂ ਹੀ ਦੱਸ ਦਿੱਤਾ ਗਿਆ।","ਕੀ ਹੋਣਾ ਹੈ, ਸਭ ਕੁਝ ਸਾਫ਼-ਸਾਫ਼ ਸਮਝਾਇਆ ਗਿਆ।"]],
   clean:["Clean clinic","ਸਾਫ਼-ਸੁਥਰਾ ਕਲੀਨਿਕ",
-    ["The clinic is very clean.","Very neat and clean clinic.","Everything in the clinic is clean and well kept."],
-    ["ਕਲੀਨਿਕ ਬਹੁਤ ਸਾਫ਼-ਸੁਥਰਾ ਹੈ।","ਕਲੀਨਿਕ ਵਿੱਚ ਸਫ਼ਾਈ ਦਾ ਪੂਰਾ ਧਿਆਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।"]],
+    ["The clinic is very clean.","Very neat and clean clinic.","Everything in the clinic is clean and well kept.","Spotlessly clean clinic.","Hygiene is clearly a priority here.","The clinic is clean and well maintained."],
+    ["ਕਲੀਨਿਕ ਬਹੁਤ ਸਾਫ਼-ਸੁਥਰਾ ਹੈ।","ਕਲੀਨਿਕ ਵਿੱਚ ਸਫ਼ਾਈ ਦਾ ਪੂਰਾ ਧਿਆਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।","ਕਲੀਨਿਕ ਦੀ ਸਫ਼ਾਈ ਕਮਾਲ ਦੀ ਹੈ।","ਬਹੁਤ ਸਾਫ਼ ਅਤੇ ਸੁਥਰਾ ਮਾਹੌਲ ਹੈ।"]],
   staff:["Friendly staff","ਮਿਲਣਸਾਰ ਸਟਾਫ਼",
-    ["The staff are friendly and welcoming.","Friendly, helpful staff.","The staff made me feel welcome."],
-    ["ਸਟਾਫ਼ ਬਹੁਤ ਮਿਲਣਸਾਰ ਹੈ।","ਸਟਾਫ਼ ਦਾ ਵਰਤਾਅ ਬਹੁਤ ਵਧੀਆ ਹੈ।"]],
+    ["The staff are friendly and welcoming.","Friendly, helpful staff.","The staff made me feel welcome.","Lovely staff at the clinic.","The whole team is friendly and helpful.","Warm and welcoming staff."],
+    ["ਸਟਾਫ਼ ਬਹੁਤ ਮਿਲਣਸਾਰ ਹੈ।","ਸਟਾਫ਼ ਦਾ ਵਰਤਾਅ ਬਹੁਤ ਵਧੀਆ ਹੈ।","ਪੂਰੀ ਟੀਮ ਬਹੁਤ ਮਦਦਗਾਰ ਹੈ।","ਸਟਾਫ਼ ਨੇ ਬਹੁਤ ਪਿਆਰ ਨਾਲ ਗੱਲ ਕੀਤੀ।"]],
   recommend:["Would recommend","ਸਿਫ਼ਾਰਸ਼ ਕਰਾਂਗੇ",
-    ["Would definitely recommend.","I'd recommend Dr. Karan to family and friends.","Highly recommend this clinic."],
-    ["ਇਹ ਕਲੀਨਿਕ ਜ਼ਰੂਰ ਸਿਫ਼ਾਰਸ਼ ਕਰਨ ਯੋਗ ਹੈ।","ਪਰਿਵਾਰ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ ਵੀ ਇੱਥੇ ਆਉਣ ਦੀ ਸਲਾਹ ਦੇਵਾਂਗੇ।"]],
+    ["Would definitely recommend.","I'd recommend Dr. Karan to family and friends.","Highly recommend this clinic.","Would recommend to anyone looking for a good dentist.","If you need a dentist in Samana, this is the place.","Definitely recommending this clinic to others."],
+    ["ਇਹ ਕਲੀਨਿਕ ਜ਼ਰੂਰ ਸਿਫ਼ਾਰਸ਼ ਕਰਨ ਯੋਗ ਹੈ।","ਪਰਿਵਾਰ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ ਵੀ ਇੱਥੇ ਆਉਣ ਦੀ ਸਲਾਹ ਦੇਵਾਂਗੇ।","ਸਮਾਣਾ ਵਿੱਚ ਦੰਦਾਂ ਦੇ ਇਲਾਜ ਲਈ ਇਹ ਵਧੀਆ ਥਾਂ ਹੈ।","ਹੋਰਾਂ ਨੂੰ ਵੀ ਜ਼ਰੂਰ ਇੱਥੇ ਆਉਣ ਲਈ ਕਹਾਂਗੇ।"]],
 
   // Shared by several treatments
   gentle:["Gentle","ਨਰਮੀ ਨਾਲ ਇਲਾਜ",
@@ -333,19 +334,33 @@ const TX = {
 /* Openings and endings, by star rating */
 const OPEN = {
   en:{
-    5:["Really happy with my {x} at Dr. Karan Dental Clinic.","Had my {x} done at Dr. Karan Dental Clinic and I'm very happy with it.","Great experience getting my {x} done here.","Went to Dr. Karan Dental Clinic in Samana for my {x}, and it was a really good experience."],
-    4:["Good experience getting my {x} done at Dr. Karan Dental Clinic.","Had my {x} done here, and overall it went well.","Visited Dr. Karan Dental Clinic for my {x}. A good experience overall."],
+    5:["Really happy with my {x} at Dr. Karan Dental Clinic.","Had my {x} done at Dr. Karan Dental Clinic and I'm very happy with it.","Great experience getting my {x} done here.","Went to Dr. Karan Dental Clinic in Samana for my {x}, and it was a really good experience.","Just got my {x} done at Dr. Karan's clinic, really happy.","Came in for my {x} and left very satisfied.","My {x} at Dr. Karan Dental Clinic went really well.","So glad I chose Dr. Karan Dental Clinic for my {x}."],
+    4:["Good experience getting my {x} done at Dr. Karan Dental Clinic.","Had my {x} done here, and overall it went well.","Visited Dr. Karan Dental Clinic for my {x}. A good experience overall.","My {x} went well overall.","Came here for my {x}. Good experience.","Pretty good experience with my {x} here."],
     low:["Visited Dr. Karan Dental Clinic for my {x}.","Had my {x} done here."]
   },
   pa:{
-    5:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ ਅਤੇ ਤਜਰਬਾ ਬਹੁਤ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਸ਼ਾਨਦਾਰ ਰਿਹਾ।","{x} ਲਈ ਡਾ. ਕਰਨ ਜੀ ਕੋਲ ਆਏ ਸੀ, ਬਹੁਤ ਖੁਸ਼ ਹਾਂ।"],
-    4:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ, ਤਜਰਬਾ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਕੁੱਲ ਮਿਲਾ ਕੇ ਵਧੀਆ ਰਿਹਾ।"],
+    5:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ ਅਤੇ ਤਜਰਬਾ ਬਹੁਤ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਸ਼ਾਨਦਾਰ ਰਿਹਾ।","{x} ਲਈ ਡਾ. ਕਰਨ ਜੀ ਕੋਲ ਆਏ ਸੀ, ਬਹੁਤ ਖੁਸ਼ ਹਾਂ।","{x} ਲਈ ਇੱਥੇ ਆਉਣ ਦਾ ਫ਼ੈਸਲਾ ਬਿਲਕੁਲ ਸਹੀ ਰਿਹਾ।","ਹਾਲ ਹੀ ਵਿੱਚ {x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ, ਬਹੁਤ ਤਸੱਲੀ ਮਿਲੀ।"],
+    4:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ, ਤਜਰਬਾ ਵਧੀਆ ਰਿਹਾ।","ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਤਜਰਬਾ ਕੁੱਲ ਮਿਲਾ ਕੇ ਵਧੀਆ ਰਿਹਾ।","{x} ਲਈ ਇੱਥੇ ਆਏ, ਕੁੱਲ ਮਿਲਾ ਕੇ ਚੰਗਾ ਤਜਰਬਾ ਰਿਹਾ।"],
     low:["{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ।"]
   }
 };
+// Used when a review opens with the patient's main point and names the clinic second
+const MID = {
+  en:["Got my {x} done at Dr. Karan Dental Clinic.","This was my {x} at Dr. Karan Dental Clinic.","Had my {x} done at Dr. Karan's clinic in Samana."],
+  pa:["ਇਹ ਤਜਰਬਾ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਵਿੱਚ {x} ਦਾ ਹੈ।","{x} ਲਈ ਡਾ. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ ਆਉਣਾ ਹੋਇਆ ਸੀ।"]
+};
+// Natural one-sentence versions when both chips of a pair are picked
+const COMBO = {
+  "doctor+expert":{
+    en:["Dr. Karan is polite, caring and clearly very experienced.","Dr. Karan is both very skilled and very kind.","Very experienced and very polite, Dr. Karan is a great doctor."],
+    pa:["ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਨਿਮਰ ਵੀ ਹਨ ਅਤੇ ਆਪਣੇ ਕੰਮ ਦੇ ਮਾਹਿਰ ਵੀ।","ਤਜਰਬੇਕਾਰ ਵੀ ਅਤੇ ਨਰਮ ਸੁਭਾਅ ਵਾਲੇ ਵੀ, ਡਾ. ਕਰਨ ਜੀ ਬਹੁਤ ਵਧੀਆ ਡਾਕਟਰ ਹਨ।"]},
+  "clean+staff":{
+    en:["The clinic is very clean and the staff are friendly.","Clean clinic, friendly staff.","Neat clinic and a really welcoming team.","Both the clinic and the team are great: clean, friendly and welcoming."],
+    pa:["ਕਲੀਨਿਕ ਸਾਫ਼-ਸੁਥਰਾ ਹੈ ਅਤੇ ਸਟਾਫ਼ ਬਹੁਤ ਮਿਲਣਸਾਰ ਹੈ।","ਸਾਫ਼ ਕਲੀਨਿਕ, ਮਿਲਣਸਾਰ ਸਟਾਫ਼।"]}
+};
 const CLOSE = {
-  en:{5:["Thank you, Dr. Karan and team!","Really happy with how it turned out.","Very glad I came here.","Thanks to the whole team!"],4:["Thanks to the team.","Happy with the treatment overall.","Overall, a good visit."],low:[]},
-  pa:{5:["ਡਾ. ਕਰਨ ਜੀ ਅਤੇ ਪੂਰੀ ਟੀਮ ਦਾ ਬਹੁਤ-ਬਹੁਤ ਧੰਨਵਾਦ।","ਇਲਾਜ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।","ਬਹੁਤ ਖੁਸ਼ ਹਾਂ ਕਿ ਇੱਥੇ ਆਏ।"],4:["ਟੀਮ ਦਾ ਧੰਨਵਾਦ।","ਕੁੱਲ ਮਿਲਾ ਕੇ ਇਲਾਜ ਤੋਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।"],low:[]}
+  en:{5:["Thank you, Dr. Karan and team!","Really happy with how it turned out.","Very glad I came here.","Thanks to the whole team!","Big thanks to Dr. Karan.","Very satisfied.","Thanks again, Doctor!"],4:["Thanks to the team.","Happy with the treatment overall.","Overall, a good visit.","Thank you.","Satisfied with the visit."],low:[]},
+  pa:{5:["ਡਾ. ਕਰਨ ਜੀ ਅਤੇ ਪੂਰੀ ਟੀਮ ਦਾ ਬਹੁਤ-ਬਹੁਤ ਧੰਨਵਾਦ।","ਇਲਾਜ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।","ਬਹੁਤ ਖੁਸ਼ ਹਾਂ ਕਿ ਇੱਥੇ ਆਏ।","ਸ਼ੁਕਰੀਆ ਡਾਕਟਰ ਸਾਹਿਬ!","ਬਹੁਤ ਸੰਤੁਸ਼ਟ ਹਾਂ।"],4:["ਟੀਮ ਦਾ ਧੰਨਵਾਦ।","ਕੁੱਲ ਮਿਲਾ ਕੇ ਇਲਾਜ ਤੋਂ ਸੰਤੁਸ਼ਟ ਹਾਂ।","ਧੰਨਵਾਦ।"],low:[]}
 };
 
 /* Lead-ins when the patient had several treatments, so each part of the review clearly refers to one of them */
@@ -362,14 +377,14 @@ const picked = new Set();
 // After the doctor has been named once, later sentences say "He" / "ਉਹ" instead of repeating the name.
 function usePronouns(sentences) {
   let named = false;
+  // Mentions of the clinic's name don't count as naming the doctor
+  const strip = s => s.replace(/Dr\. Karan Dental Clinic|Dr\. Karan's clinic|ਡਾ\. ਕਰਨ ਡੈਂਟਲ ਕਲੀਨਿਕ/g, "");
   return sentences.map(s => {
-    if (P()) {
-      if (!s.startsWith("ਡਾ. ਕਰਨ ਜੀ")) { if (s.includes("ਡਾ. ਕਰਨ ਜੀ")) named = true; return s; }
-      if (!named) { named = true; return s; }
-      return s.replace(/^ਡਾ\. ਕਰਨ ਜੀ ਨੇ/, "ਉਨ੍ਹਾਂ ਨੇ").replace(/^ਡਾ\. ਕਰਨ ਜੀ ਦਾ/, "ਉਨ੍ਹਾਂ ਦਾ").replace(/^ਡਾ\. ਕਰਨ ਜੀ /, "ਉਹ ");
-    }
-    if (!s.startsWith("Dr. Karan")) { if (s.includes("Dr. Karan")) named = true; return s; }
+    const doc = P() ? "ਡਾ. ਕਰਨ ਜੀ" : "Dr. Karan";
+    if (!s.startsWith(doc) || strip(s).indexOf(doc) !== 0) { if (strip(s).includes(doc)) named = true; return s; }
     if (!named) { named = true; return s; }
+    if (/^(ਡਾ\. ਕਰਨ ਜੀ ਅਤੇ|Dr\. Karan and)/.test(s)) return s;
+    if (P()) return s.replace(/^ਡਾ\. ਕਰਨ ਜੀ ਨੇ/, "ਉਨ੍ਹਾਂ ਨੇ").replace(/^ਡਾ\. ਕਰਨ ਜੀ ਦਾ/, "ਉਨ੍ਹਾਂ ਦਾ").replace(/^ਡਾ\. ਕਰਨ ਜੀ ਨੂੰ/, "ਉਨ੍ਹਾਂ ਨੂੰ").replace(/^ਡਾ\. ਕਰਨ ਜੀ /, "ਉਹ ");
     return s.replace(/^Dr\. Karan /, "He ");
   });
 }
@@ -411,27 +426,63 @@ function buildReview() {
       }
       treatmentPart.push(...sents);
     });
-  const doctorPart = shuffle(["doctor","expert","explained"].filter(has)).map(say);
-  const clinicPart = shuffle(["clean","staff"].filter(has)).map(say);
+  // When both chips of a pair are picked, sometimes say them as one natural sentence
+  const pairOrSingles = (a, b, rest) => {
+    if (has(a) && has(b) && Math.random() < 0.6) return shuffle([pick(COMBO[a + "+" + b][L]), ...rest.filter(has).map(say)]);
+    return shuffle([a, b, ...rest].filter(has)).map(say);
+  };
+  const doctorPart = joinSome(pairOrSingles("doctor", "expert", ["explained"]));
+  const clinicPart = joinSome(pairOrSingles("clean", "staff", []));
   const own = document.getElementById("own").value.trim().replace(/\s+/g, " ");
-  const ownLine = own ? own + (/[.!?।]$/.test(own) ? "" : (/[਀-੿]/.test(own) ? "।" : ".")) : "";
+  const ownLine = own ? own + (/[.!?।]$/.test(own) ? "" : (/[\u0A00-\u0A7F]/.test(own) ? "।" : ".")) : "";
 
-  // Vary the order of the middle so no two reviews read the same way
-  const middle = Math.random() < 0.5
-    ? [...treatmentPart, ...doctorPart, ...clinicPart]
-    : [...doctorPart, ...treatmentPart, ...clinicPart];
+  // Some reviews are short: keep only a few of the chosen points (everything kept is still true)
+  let treatment = treatmentPart;
+  if (!multi && treatment.length > 2 && Math.random() < 0.3) treatment = treatment.slice(0, 2);
+  treatment = multi ? treatment : joinSome(treatment);
 
-  const opener = pick(OPEN[L][tier]).replace("{x}", joinList(named.map(nameOf)));
+  const x = joinList(named.map(nameOf));
   const ending = [];
-  if (ownLine) ending.push(ownLine);
   if (has("recommend")) ending.push(say("recommend"));
   const closers = CLOSE[L][tier];
-  if (closers.length && Math.random() < 0.75) ending.push(pick(closers));
+  if (closers.length && Math.random() < 0.6) ending.push(pick(closers));
 
-  // Low ratings: the patient's own words lead
-  const body = tier === "low" ? [ownLine, ...middle].filter(Boolean) : usePronouns([...middle, ...ending]);
-  const all = tier === "low" ? [opener, ...body, ...(has("recommend") ? [say("recommend")] : [])] : [opener, ...body];
-  return all.join(" ");
+  // Low ratings: plain opening, then the patient's own words
+  if (tier === "low") {
+    return [pick(OPEN[L].low).replace("{x}", x), ownLine, ...treatment, ...doctorPart, ...clinicPart, ...(has("recommend") ? [say("recommend")] : [])].filter(Boolean).join(" ");
+  }
+
+  // Pick one of several layouts so reviews don't share a shape
+  const layouts = [
+    () => [pick(OPEN[L][tier]).replace("{x}", x), ...treatment, ...doctorPart, ...clinicPart, ownLine, ...ending],
+    () => [pick(OPEN[L][tier]).replace("{x}", x), ...doctorPart, ...treatment, ...clinicPart, ownLine, ...ending],
+    () => [pick(OPEN[L][tier]).replace("{x}", x), ownLine, ...treatment, ...clinicPart, ...doctorPart, ...ending],
+    () => [ownLine, pick(OPEN[L][tier]).replace("{x}", x), ...doctorPart, ...treatment, ...clinicPart, ...ending]
+  ];
+  // Open with the patient's main point, then name the clinic (single treatment only)
+  if (!multi && treatment.length) {
+    layouts.push(() => [treatment[0], pick(MID[L]).replace("{x}", x), ...treatment.slice(1), ...doctorPart, ...clinicPart, ownLine, ...ending]);
+  }
+  const parts = (ownLine ? pick(layouts) : pick(layouts.filter((_, i) => i !== 3)))().filter(Boolean);
+  return usePronouns(parts).join(" ");
+}
+
+// Sometimes join two short neighbouring sentences into one, the way people actually write
+function joinSome(arr) {
+  if (arr.length < 2 || Math.random() < 0.6) return arr;
+  const i = Math.floor(Math.random() * (arr.length - 1));
+  const a = arr[i], b = arr[i + 1];
+  if (a.length > 70 || b.length > 70 || /\?$/.test(a)) return arr;
+  let joined;
+  if (P()) {
+    if (a.includes(",") || b.includes(",")) return arr;
+    joined = a.replace(/।$/, "") + " ਅਤੇ " + b;
+  } else {
+    // Only join when the second sentence can follow "and" naturally
+    if (!/^(The|My|Everything|It|Chewing|Eating|Hygiene|Every|Healing|Gums|Teeth|Nobody|Barely)\b/.test(b)) return arr;
+    joined = a.replace(/[.!]$/, "") + pick([", and ", " and "]) + b[0].toLowerCase() + b.slice(1);
+  }
+  return [...arr.slice(0, i), joined, ...arr.slice(i + 2)];
 }
 
 function refresh(force) {
@@ -509,7 +560,6 @@ function renderChips() {
   document.getElementById("sorry").classList.toggle("hidden", !low);
   const own = document.getElementById("own");
   own.placeholder = low ? t("ownPhLow") : t("ownPh");
-  if (low) { own.classList.remove("hidden"); document.getElementById("ownToggle").classList.add("hidden"); }
 
   const box = document.getElementById("chips");
   box.innerHTML = "";
@@ -545,11 +595,7 @@ function applyLanguage() {
 
 /* ---------- Events ---------- */
 document.getElementById("language").addEventListener("change", e => { lang = e.target.value; applyLanguage(); });
-document.getElementById("ownToggle").addEventListener("click", e => {
-  e.target.classList.add("hidden");
-  const own = document.getElementById("own");
-  own.classList.remove("hidden"); own.focus();
-});
+
 document.getElementById("own").addEventListener("input", () => refresh(true));
 document.getElementById("review").addEventListener("input", e => { edited = true; autosize(e.target); });
 document.getElementById("shuffle").addEventListener("click", () => refresh(true));
